@@ -1,0 +1,74 @@
+{
+  "name": "sync-translator",
+  "version": "1.0.0",
+  "description": "Desktop bilingual translator with linked source highlighting and editing",
+  "author": "Yuuka",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fdhxk/SyncTranslator.git"
+  },
+  "homepage": "https://github.com/fdhxk/SyncTranslator#readme",
+  "bugs": {
+    "url": "https://github.com/fdhxk/SyncTranslator/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  },
+  "build": {
+    "appId": "com.synctranslator.desktop",
+    "productName": "SyncTranslator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SyncTranslator.exe"
+    }
+  }
+}
